@@ -4,43 +4,52 @@
   <meta charset="UTF-8" />
   <title>Rabhya ❤️</title>
 
+  <!-- Minimal Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
   <style>
     body {
       margin: 0;
       height: 100vh;
-      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      font-family: 'Poppins', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: "Comic Sans MS", "Arial Rounded MT Bold", cursive;
+      background:
+        linear-gradient(rgba(255, 240, 246, 0.9), rgba(255, 240, 246, 0.9)),
+        url("https://images.unsplash.com/photo-1526045478516-99145907023c");
+      background-size: cover;
+      background-position: center;
       overflow: hidden;
     }
 
     .card {
       background: white;
-      padding: 50px 40px;
-      border-radius: 30px;
+      padding: 48px 42px;
+      border-radius: 28px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
       max-width: 420px;
-      animation: popIn 0.8s ease;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      animation: fadeIn 0.8s ease;
     }
 
-    @keyframes popIn {
-      from { transform: scale(0.7); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h1 {
-      font-size: 42px;
-      color: #ff2f6d;
-      margin-bottom: 10px;
+      font-size: 38px;
+      font-weight: 600;
+      color: #ff4d79;
+      margin-bottom: 6px;
     }
 
     h2 {
-      font-size: 28px;
-      color: #ff5c8a;
-      margin-bottom: 30px;
+      font-size: 22px;
+      font-weight: 400;
+      color: #555;
+      margin-bottom: 36px;
     }
 
     .buttons {
@@ -49,24 +58,25 @@
     }
 
     button {
-      font-size: 22px;
-      padding: 14px 32px;
-      border-radius: 18px;
+      font-size: 18px;
+      padding: 14px 34px;
+      border-radius: 16px;
       border: none;
       cursor: pointer;
       position: absolute;
+      font-family: 'Poppins', sans-serif;
     }
 
     #yes {
-      background: #ff2f6d;
+      background: #ff4d79;
       color: white;
       left: 50%;
       transform: translateX(-50%);
     }
 
     #no {
-      background: #ffd6e8;
-      color: #ff2f6d;
+      background: #ffe3ec;
+      color: #ff4d79;
       top: 70px;
       left: 50%;
       transform: translateX(-50%);
@@ -74,31 +84,31 @@
 
     .heart {
       position: fixed;
-      font-size: 24px;
-      animation: fall 3s linear forwards;
+      font-size: 22px;
+      animation: float 3s linear forwards;
     }
 
-    @keyframes fall {
-      from { transform: translateY(-20px); opacity: 1; }
-      to { transform: translateY(110vh); opacity: 0; }
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Background Music -->
+  <!-- Soft background music -->
   <audio autoplay loop>
     <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
   </audio>
 
   <div class="card">
-    <h1>Rabhya 💖</h1>
+    <h1>Rabhya</h1>
     <h2>Will you be my Valentine?</h2>
 
     <div class="buttons">
-      <button id="yes">YES 💘</button>
-      <button id="no">no 🙄</button>
+      <button id="yes">Yes 🤍</button>
+      <button id="no">No</button>
     </div>
   </div>
 
@@ -107,8 +117,8 @@
     const yesBtn = document.getElementById("yes");
 
     noBtn.addEventListener("mouseover", () => {
-      const x = Math.random() * 250 - 125;
-      const y = Math.random() * 100;
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 120;
       noBtn.style.transform = `translate(${x}px, ${y}px)`;
     });
 
@@ -116,31 +126,32 @@
       document.body.innerHTML = `
         <div style="
           height:100vh;
+          width:100%;
           display:flex;
           flex-direction:column;
           justify-content:center;
           align-items:center;
-          background:linear-gradient(135deg,#ff2f6d,#ff9ec4);
+          background:linear-gradient(135deg,#ff7aa2,#ffd6e5);
           color:white;
-          font-family:'Comic Sans MS',cursive;
+          font-family:'Poppins',sans-serif;
           text-align:center;
         ">
-          <h1 style="font-size:60px;">SHE SAID YES 😭❤️</h1>
-          <p style="font-size:28px;">Rabhya, you just made my heart explode</p>
+          <h1 style="font-size:54px;font-weight:600;">She said yes 🤍</h1>
+          <p style="font-size:24px;font-weight:300;">Rabhya, you’re my favorite person</p>
         </div>
       `;
       confetti();
     });
 
     function confetti() {
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0; i < 90; i++) {
         const heart = document.createElement("div");
         heart.className = "heart";
-        heart.innerText = "💖";
+        heart.innerText = "🤍🌸";
         heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
         heart.style.animationDuration = Math.random() * 2 + 2 + "s";
         document.body.appendChild(heart);
-
         setTimeout(() => heart.remove(), 3000);
       }
     }
