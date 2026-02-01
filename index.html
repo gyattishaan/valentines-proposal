@@ -1,29 +1,150 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Will You Be My Valentine?</title>
+  <meta charset="UTF-8" />
+  <title>Rabhya ❤️</title>
+
   <style>
     body {
-      background-color: #ffe6eb;
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", "Arial Rounded MT Bold", cursive;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 30px;
       text-align: center;
-      font-family: Arial, sans-serif;
-      padding-top: 120px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 420px;
+      animation: popIn 0.8s ease;
     }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
     h1 {
-      color: #ff3366;
+      font-size: 42px;
+      color: #ff2f6d;
+      margin-bottom: 10px;
     }
+
+    h2 {
+      font-size: 28px;
+      color: #ff5c8a;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
     button {
-      font-size: 20px;
-      padding: 12px 25px;
+      font-size: 22px;
+      padding: 14px 32px;
+      border-radius: 18px;
       border: none;
-      border-radius: 10px;
-      background-color: #ff3366;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #ff2f6d;
       color: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #no {
+      background: #ffd6e8;
+      color: #ff2f6d;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-20px); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
     }
   </style>
 </head>
+
 <body>
-  <h1>💖 Will you be my Valentine? 💖</h1>
-  <button onclick="alert('YAY ❤️')">Yes</button>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Rabhya 💖</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons">
+      <button id="yes">YES 💘</button>
+      <button id="no">no 🙄</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(135deg,#ff2f6d,#ff9ec4);
+          color:white;
+          font-family:'Comic Sans MS',cursive;
+          text-align:center;
+        ">
+          <h1 style="font-size:60px;">SHE SAID YES 😭❤️</h1>
+          <p style="font-size:28px;">Rabhya, you just made my heart explode</p>
+        </div>
+      `;
+      confetti();
+    });
+
+    function confetti() {
+      for (let i = 0; i < 80; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+
 </body>
 </html>
